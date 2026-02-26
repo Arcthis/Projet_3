@@ -1,0 +1,48 @@
+@startuml
+entity "Bien" as Bien {
+    + id_bien: SERIAL INTEGER NOT NULL <<PK>>
+    --
+    id_code_dep_commune: VARCHAR NOT NULL <<FK>>
+    code_dep: VARCHAR(3) NOT NULL
+    code_com: INTEGER NOT NULL
+    no_voie: INTEGER
+    BTQ: VARCHAR(4)
+    type_voie: VARCHAR(255)
+    voie: VARCHAR(255) 
+    code_postal: VARCHAR(255) 
+    surface_carrez: INTEGER
+    type_bien: VARCHAR(255)
+    total_pieces: INTEGER
+    prix_metre_carre: DOUBLE PRECISION
+}
+
+entity "Vente" as Vente {
+    + id_vente: SERIAL INTEGER NOT NULL <<PK>>
+    --
+    id_bien: INTEGER NOT NULL <<FK>>
+    date: DATE NOT NULL 
+    valeur_totale: INTEGER
+}
+
+entity "Commune" as Commune {
+    + id_code_dep_commune: VARCHAR NOT NULL <<PK>>
+    --
+    id_reg: INTEGER NOT NULL <<FK>>
+    code_reg: INTEGER NOT NULL
+    code_departement: VARCHAR(3) NOT NULL 
+    code_commune: INTEGER NOT NULL
+    nom_commune: VARCHAR(255) NOT NULL
+    nombre_habitants: INTEGER
+}
+
+entity "Région" as Région {
+    + id_reg: INTEGER NOT NULL <<PK>>
+    --
+    reg_nom: VARCHAR(255) NOT NULL 
+}
+
+Bien "0,n" -- "1,1" Vente : "id_bien"
+Bien "1,1" -- "0,n" Commune : "id_code_dep_commune"
+Commune "1,1" -- "1,n" Région : "id_reg"
+
+@enduml
